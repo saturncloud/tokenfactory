@@ -1,0 +1,25 @@
+name: tf-train
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      # Runtime
+      - transformers
+      - trl
+      - peft
+      - accelerate
+      - datasets
+      - bitsandbytes
+      - mlflow
+      # Dev / lint / test
+      - pytest
+      - black
+      - isort
+      - flake8
+      - mypy
+      - types-requests

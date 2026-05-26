@@ -1,0 +1,8 @@
+[tool.black]
+line-length = 100
+exclude = '/(\.vscode|\.git|build|dist)/'
+
+[tool.isort]
+profile = "black"
+src_paths = ["tf_train", "tests"]
+auto_identify_namespace_packages = false
