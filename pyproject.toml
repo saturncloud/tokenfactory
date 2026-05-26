@@ -1,8 +1,68 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tokenfactory"
+version = "0.0.1"
+description = "Token Factory fine-tuning utilities — platform-owned LoRA SFT training scripts for Saturn Cloud's no-code fine-tuning product."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Saturn Cloud", email = "support@saturncloud.io" },
+]
+keywords = ["fine-tuning", "lora", "llm", "saturn-cloud", "token-factory"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    # Pins are intentionally loose for the 0.0.x reservation release.
+    # Real version pinning will land alongside the container image build.
+    "transformers",
+    "trl",
+    "peft",
+    "accelerate",
+    "datasets",
+]
+
+[project.optional-dependencies]
+quantization = ["bitsandbytes"]
+mlflow = ["mlflow"]
+dev = [
+    "pytest",
+    "black",
+    "isort",
+    "flake8",
+    "mypy",
+    "types-requests",
+]
+
+[project.urls]
+Homepage = "https://github.com/saturncloud/saturn-training-utilities"
+Repository = "https://github.com/saturncloud/saturn-training-utilities"
+Issues = "https://github.com/saturncloud/saturn-training-utilities/issues"
+
+[project.scripts]
+tokenfactory-train = "tokenfactory.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tokenfactory*"]
+exclude = ["tests*", "tf_train*"]
+
 [tool.black]
 line-length = 100
 exclude = '/(\.vscode|\.git|build|dist)/'
 
 [tool.isort]
 profile = "black"
-src_paths = ["tf_train", "tests"]
+src_paths = ["tokenfactory", "tests"]
 auto_identify_namespace_packages = false
